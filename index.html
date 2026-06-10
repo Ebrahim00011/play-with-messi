@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>catch messi</title>
+    </head>
+    <body>
+        <center>
+        <h1>Try to catch the Messi</h1>
+        <p><em>Move your mouse over the Messi to catch it!</em></p>
+
+        <button type="button" id="startBtn">click here to start</button>
+        <p id="timer"></p>
+        <table border="1">
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td>
+            </tr>
+
+
+        </table>
+
+
+            <img src = "download.jpeg" >
+
+            <p><strong>I love Messi!</strong></p>
+            <p><em>He is the best football player in the world!</em></p>
+            <p><em>He is also very funny person!</em></p>
+        </center>
+        
+        <script>
+            const cells = document.querySelectorAll("td");
+            cells.forEach(cell => {cell.width = "100"; cell.height = "100";});
+
+
+            const messi = document.createElement("img");
+            messi.src = "messi.jpeg";
+            messi.width = "100";
+            messi.height = "100";
+            
+
+            let randomIndex = Math.floor(Math.random()  *  cells.length);
+
+
+            cells[randomIndex].appendChild(messi);
+
+
+            messi.onmouseover = function() {
+
+            let oldcell = messi.parentNode;
+                let newCell;
+                do {
+                    newCell = cells[Math.floor(Math.random() * cells.length)];
+                } while (newCell === oldcell);
+
+            newCell.appendChild(messi);}
+        let timerInterval;    
+
+
+        document.getElementById("startBtn").onclick = function() {
+        let timeLeft = 10;
+
+
+
+    clearInterval(timerInterval);
+
+    messi.remove();
+
+    let randomIndex = Math.floor(Math.random() * cells.length);
+    cells[randomIndex].appendChild(messi);
+
+    
+        
+        timerInterval = setInterval(function() {
+        timeLeft--;
+
+        document.getElementById("timer").textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            messi.remove();
+            document.getElementById("timer").textContent ="You will never beat the Messi";
+
+                        setTimeout(function() {
+                            
+            }, 5000);
+         };
+        }, 1000);}
+            
+
+        </script>
+
+
+
+    </body>
+</html>
+
+
